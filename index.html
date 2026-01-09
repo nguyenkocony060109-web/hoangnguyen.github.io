@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hoàng Nguyên | Galaxy Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* BACKGROUND GALAXY */
+        .bg {
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)),
+                url("background.jpg") center/cover no-repeat;
+            z-index: -3;
+        }
+
+        /* CANVAS SAO BAY */
+        canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+        }
+
+        /* CARD PROFILE */
+        .card {
+            position: relative;
+            max-width: 800px;
+            margin: auto;
+            margin-top: 8vh;
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.9);
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #00d2ff;
+            margin-bottom: 15px;
+            transition: 0.6s;
+        }
+
+        .avatar:hover {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 5px;
+        }
+
+        .typing {
+            color: #00d2ff;
+            font-size: 22px;
+            height: 28px;
+        }
+
+        .content {
+            margin-top: 30px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .social {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .social a {
+            display: inline-block;
+            margin: 8px;
+            padding: 10px 22px;
+            border-radius: 30px;
+            border: 2px solid #00d2ff;
+            color: #00d2ff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social a:hover {
+            background: #00d2ff;
+            color: black;
+            box-shadow: 0 0 20px #00d2ff;
+        }
+
+        footer {
+            margin-top: 35px;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<canvas id="stars"></canvas>
+
+<div class="card">
+    <div class="center">
+        <img src="avt.jpg" class="avatar">
+        <h1>Hoàng Nguyên</h1>
+        <div class="typing" id="typing"></div>
+    </div>
+
+    <div class="content">
+        <p>👋 Xin chào! Mình là <b>Hoàng Nguyên</b>.</p>
+        <p>💻 Đam mê lập trình, bot Telegram và công nghệ web.</p>
+        <p>🚀 Mục tiêu: trở thành lập trình viên giỏi và tạo sản phẩm riêng.</p>
+    </div>
+
+    <div class="social">
+        <a href="#">Facebook</a>
+        <a href="#">GitHub</a>
+        <a href="#">Email</a>
+    </div>
+
+    <footer>© 2026 Hoàng Nguyên</footer>
+</div>
+
+<script>
+/* CHỮ CHẠY */
+const texts = [
+    "Web Developer",
+    "Bot Telegram Creator",
+    "Python Lover",
+    "Future Software Engineer"
+];
+let i = 0, j = 0, del = false;
+function typing() {
+    const t = document.getElementById("typing");
+    if (!del) {
+        t.textContent = texts[i].substring(0, j++);
+        if (j > texts[i].length) {
+            del = true;
+            setTimeout(typing, 1000);
+            return;
+        }
+    } else {
+        t.textContent = texts[i].substring(0, j--);
+        if (j < 0) {
+            del = false;
+            i = (i + 1) % texts.length;
+        }
+    }
+    setTimeout(typing, del ? 60 : 120);
+}
+typing();
+
+/* SAO BAY */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+let stars = [];
+
+function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+}
+resize();
+window.onresize = resize;
+
+for (let i = 0; i < 120; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.5 + 0.5,
+        s: Math.random() * 0.5 + 0.2
+    });
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "white";
+    stars.forEach(star => {
+        star.y += star.s;
+        if (star.y > canvas.height) star.y = 0;
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        ctx.fill();
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
